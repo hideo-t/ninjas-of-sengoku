@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>忍びの影: 戦国時代の闇</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #1a1a2e;
+      --text-primary: #e0ddd5;
+      --text-secondary: #8a8a9a;
+      --accent: #4a9eff;
+      --accent-dim: #2a5a9a;
+      --gold: #c4a35a;
+      --chapter-border: #2a2a3e;
+      --serif: 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+      --sans: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.95;
+      min-height: 100vh;
+    }
+
+    /* ─── Header ─── */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 100px 20px 80px;
+      background: linear-gradient(180deg, #1a2a4a 0%, #0f1a2f 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(120,180,255,0.15) 0%, transparent 70%);
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      text-shadow: 0 2px 20px rgba(100,160,255,0.3);
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .hero-sub {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: #b0c4de;
+      letter-spacing: 0.15em;
+    }
+    .hero-line {
+      width: 60px; height: 1px;
+      background: var(--gold);
+      margin: 28px auto 0;
+    }
+
+    /* ─── Digest Carousel ─── */
+    .carousel-wrap {
+      background: linear-gradient(180deg, #0f1a2f 0%, #0a0e18 100%);
+      padding: 24px 0 20px;
+      overflow: hidden;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 calc((100vw - min(85vw, 600px)) / 2);
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-slide {
+      flex: 0 0 min(85vw, 280px);
+      scroll-snap-align: center;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      transition: transform 0.2s;
+      aspect-ratio: 3/2;
+    }
+    .carousel-slide:active { transform: scale(0.97); }
+    .carousel-slide img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      padding: 28px 12px 10px;
+      color: #fff;
+      font-size: 0.85rem;
+      font-family: var(--serif);
+      line-height: 1.4;
+    }
+    .carousel-ch {
+      display: inline-block;
+      font-size: 0.7rem;
+      color: var(--gold);
+      margin-right: 6px;
+      font-family: var(--sans);
+      letter-spacing: 0.06em;
+    }
+    .carousel-dots {
+      text-align: center;
+      padding-top: 12px;
+    }
+    .carousel-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      margin: 0 4px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .carousel-dot.active {
+      background: var(--gold);
+      transform: scale(1.3);
+    }
+    @media (min-width: 600px) {
+      .carousel-slide { flex: 0 0 280px; }
+      .carousel-track { padding: 0 calc((100vw - 900px) / 2); gap: 18px; }
+    }
+
+    /* ─── Navigation ─── */
+    .nav-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--chapter-border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      overflow-x: auto;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+    }
+    .nav-bar .nav-title {
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+      margin-right: 8px;
+    }
+    .nav-bar a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    .nav-bar a:hover {
+      color: var(--accent);
+      background: rgba(74,158,255,0.1);
+    }
+
+    /* ─── TOC ─── */
+    .toc {
+      max-width: 700px;
+      margin: 60px auto 40px;
+      padding: 0 20px;
+    }
+    .toc h3 {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .toc-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 14px 18px;
+      color: var(--text-primary);
+      text-decoration: none;
+      border-left: 2px solid var(--chapter-border);
+      transition: all 0.25s;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+    }
+    .toc-item:hover {
+      border-color: var(--accent);
+      background: rgba(74,158,255,0.04);
+      padding-left: 24px;
+    }
+    .toc-num {
+      font-size: 0.75rem;
+      color: var(--accent-dim);
+      font-weight: 700;
+      min-width: 20px;
+    }
+
+    /* ─── Characters ─── */
+    .characters {
+      max-width: 700px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+    }
+    .characters h3 {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .char-card {
+      background: var(--bg-card);
+      border: 1px solid var(--chapter-border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .char-name {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .char-meta {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .char-meta span {
+      background: rgba(74,158,255,0.1);
+      padding: 1px 8px;
+      border-radius: 4px;
+    }
+    .char-appearance {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 6px;
+      border-left: 2px solid var(--chapter-border);
+      padding-left: 10px;
+    }
+    .char-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ─── Divider ─── */
+    .section-divider {
+      width: 40px; height: 1px;
+      background: var(--chapter-border);
+      margin: 0 auto;
+    }
+
+    /* ─── Chapter ─── */
+    .chapter {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 80px 20px;
+      border-top: 1px solid var(--chapter-border);
+    }
+    .chapter-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .chapter-number {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: var(--accent-dim);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .chapter-title {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .chapter-image {
+      margin: 0 -20px 40px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--chapter-border);
+    }
+    .chapter-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      opacity: 0.92;
+    }
+    .chapter-body p {
+      margin-bottom: 1.2em;
+      text-indent: 1em;
+      text-align: justify;
+    }
+    .chapter-body p:empty {
+      display: none;
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      text-align: center;
+      padding: 60px 20px;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--chapter-border);
+    }
+
+    /* ─── Reading mode toggle ─── */
+    .mode-toggle {
+      position: fixed; bottom: 20px; right: 20px; z-index: 200;
+      background: var(--bg-card);
+      border: 1px solid var(--chapter-border);
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+
+    /* --- TTS Read Aloud --- */
+    .tts-fab {
+      position: fixed; bottom: 80px; right: 20px; z-index: 200;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--accent); color: #fff; border: none;
+      font-size: 22px; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      transition: all 0.3s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tts-fab:hover { transform: scale(1.1); }
+    .tts-fab.speaking { background: #e74c3c; animation: tts-pulse 1.5s infinite; }
+    @keyframes tts-pulse {
+      0%,100% { box-shadow: 0 4px 16px rgba(231,76,60,0.4); }
+      50% { box-shadow: 0 4px 24px rgba(231,76,60,0.7); }
+    }
+    .tts-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(20,20,30,0.95); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--chapter-border);
+      padding: 10px 16px; display: none;
+      align-items: center; gap: 10px;
+      font-family: var(--sans); font-size: 0.85rem;
+    }
+    .tts-bar.active { display: flex; flex-wrap: wrap; }
+    .tts-bar button {
+      background: none; border: 1px solid var(--text-secondary);
+      color: var(--text-primary); border-radius: 6px;
+      padding: 6px 12px; cursor: pointer; font-size: 0.8rem;
+      white-space: nowrap; transition: all 0.2s;
+    }
+    .tts-bar button:hover { border-color: var(--accent); color: var(--accent); }
+    .tts-bar .tts-info {
+      flex: 1; color: var(--text-secondary);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      min-width: 80px;
+    }
+    .tts-bar .tts-speed {
+      display: flex; align-items: center; gap: 4px;
+      color: var(--text-secondary); font-size: 0.75rem;
+    }
+    .tts-bar .tts-speed input { width: 60px; accent-color: var(--accent); }
+    body.light .tts-bar {
+      background: rgba(245,245,240,0.95); border-top-color: #ddd;
+    }
+    body.light .tts-bar button { border-color: #999; color: #333; }
+    body.light .tts-bar .tts-info { color: #666; }
+
+    /* ─── Light mode ─── */
+    body.light {
+      --bg-primary: #f5f0e8;
+      --bg-secondary: #ebe5d9;
+      --bg-card: #fff;
+      --text-primary: #2a2a2a;
+      --text-secondary: #6a6a6a;
+      --chapter-border: #d5cfc3;
+      --accent: #2563eb;
+      --accent-dim: #6b9eff;
+      --gold: #8a6d2b;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 600px) {
+      body { font-size: 15px; }
+      .chapter { padding: 50px 16px; }
+    }
+
+    /* ─── Scroll progress ─── */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; z-index: 200;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      width: 0%;
+      transition: width 0.1s;
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="progress"></div>
+
+  <header class="hero">
+    <h1 class="hero-title">忍びの影: 戦国時代の闇</h1>
+    <p class="hero-sub">GENERATED WITH LOCAL AI — OLLAMA + STABLE DIFFUSION</p>
+    <div class="hero-line"></div>
+  </header>
+
+  <nav class="nav-bar">
+    <span class="nav-title">目次</span>
+    <a href="#chapter-1">第1章</a><a href="#chapter-2">第2章</a><a href="#chapter-3">第3章</a><a href="#chapter-4">第4章</a><a href="#chapter-5">第5章</a><a href="#chapter-6">第6章</a><a href="#chapter-7">第7章</a><a href="#chapter-8">第8章</a><a href="#chapter-9">第9章</a><a href="#chapter-10">第10章</a>
+  </nav>
+
+  <div class="toc">
+    <h3>— 目次 —</h3>
+        <a href="#chapter-1" class="toc-item"><span class="toc-num">1</span><span class="toc-label">影の下に</span></a>
+        <a href="#chapter-2" class="toc-item"><span class="toc-num">2</span><span class="toc-label">影が動く</span></a>
+        <a href="#chapter-3" class="toc-item"><span class="toc-num">3</span><span class="toc-label">風の音</span></a>
+        <a href="#chapter-4" class="toc-item"><span class="toc-num">4</span><span class="toc-label">山の秘密</span></a>
+        <a href="#chapter-5" class="toc-item"><span class="toc-num">5</span><span class="toc-label">影の共闘</span></a>
+        <a href="#chapter-6" class="toc-item"><span class="toc-num">6</span><span class="toc-label">暗闇への道程</span></a>
+        <a href="#chapter-7" class="toc-item"><span class="toc-num">7</span><span class="toc-label">真実への扉</span></a>
+        <a href="#chapter-8" class="toc-item"><span class="toc-num">8</span><span class="toc-label">影の闇へ</span></a>
+        <a href="#chapter-9" class="toc-item"><span class="toc-num">9</span><span class="toc-label">光と影の戦い</span></a>
+        <a href="#chapter-10" class="toc-item"><span class="toc-num">10</span><span class="toc-label">闇の終焉</span></a>
+  </div>
+
+  <div class="characters">
+    <h3>— 登場人物 —</h3>
+    <div class="char-grid">
+      <div class="char-card">
+        <div class="char-name">風見千種</div>
+        <div class="char-meta"><span>主人公</span><span>23歳</span></div>
+        <div class="char-appearance">長身で、細い体格。髪は黒く長い毛先を一本一本丁寧に結んでいる。</div>
+        <div class="char-desc">忍びとしての務めに対して厳格だが、友人には優しい一面もある。</div>
+      </div>
+      <div class="char-card">
+        <div class="char-name">藤堂平蔵</div>
+        <div class="char-meta"><span>サブキャラ</span><span>45歳</span></div>
+        <div class="char-appearance">老練の忍び。頭を剃り、背中のあちこちに傷跡がある。</div>
+        <div class="char-desc">厳格で実直な性格だが、時に情深くもなる。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <main>
+
+    <section class="chapter" id="chapter-1">
+      <div class="chapter-header">
+        <span class="chapter-number">第1章</span>
+        <h2 class="chapter-title">影の下に</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第1章　影の下に</p>
+
+        <p>夜露が地面にまとわりつく。遠くで鴉が鳴き、暗闇がさらに深まるようだ。薄い霧が川面から立ち上り、月光はそれさえも呑み込んでしまう。風見千種は静かな忍び小屋の一つを訪れた。</p>
+
+        <p>「来るなよ」声は掠れていた。</p>
+        <p>「平蔵さん」</p>
+
+        <p>藤堂平蔵が壁際で燭台に火をつけた。暗闇の中で青白く揺れる炎、その光だけでも場所全体を落ち着かせているようだった。「君の任務について聞かされたよ」</p>
+        <p>千種は黙って頷いた。</p>
+
+        <p>「これが最後ね」平蔵が言った。</p>
+        <p>煙草の匂い。古い布地と汗の香り。部屋にはそれらが混ざり合い、独特の空気を作っていた。「君を送るのは寂しい」言葉の中で声に震えがあった。「しかし、決して一人じゃない。誰も忘れていない」</p>
+
+        <p>千種は深く息を吸った。</p>
+        <p>「ありがとう、平蔵さん。だからこそ心強いわ」</p>
+
+        <p>二人とも音もなく動き始め、それぞれの役割について話し合った。</p>
+
+        <p>「任務が危険なほど重要だそうね」</p>
+        <p>「そうだ。成功させなければならない」</p>
+        <p>壁に掛けられた忍具達は静かにつやを放っている。それらを見つめながら千種は何も言わなかった。</p>
+        <p>青い月光、赤土の地面、白い息が夜空に消える。</p>
+
+        <p>「君には平蔵という名前で呼ばせてもらう」彼女が言った。「忍びとして生まれたんだもの」</p>
+
+        <p>ふたりはまた静寂を保った。その間隔中に何か深いものが行き交うようだった。</p>
+        <p>「戻ってこないと、ここから離れていくと切なくなる」</p>
+        <p>「この世界から消えずにいられるように努力するよ」</p>
+
+        <p>平蔵の指先が光に触れ、炎を揺らした。</p>
+
+        <p>「任務成功後、君は新しい名前を持つことになるだろう。それを忘れないでね」彼女の眼差しを探る。</p>
+        <p>千種の声が響き渡った。「約束守るわ」</p>
+
+        <p>雨粒が忍び小屋の窓ガラスに音を立てた。遠くの方から犬の唸り声が聞こえてきた。</p>
+
+        <p>風見は立ち上がり、静かな夜空を見上げた。</p>
+        <p>「平蔵さんと過ごした最後の時間、大切にする」</p>
+        <p>その言葉と一緒に彼女は忍び小屋を出ていった。「ありがとう」</p>
+
+        <p>青い月光の中で千種の背中が遠ざかって行った。小さく微塵に砕けて消える影。それら全てを見つめながら平蔵は静寂の中に一人残った。</p>
+
+        <p>雨粒が地面に打たれる音、水滴から漏れ出す香り。</p>
+        <p>古い布地と煙草の匂いだけが漂う部屋の中。月光が夜霧と共に去っていくように彼女もまた影として消えていった。</p>
+        <p>青白く揺らぐ炎は静かにつやを放っていた。</p>
+
+        <p>排水溝に流れる雨音、遠くで鳴き続ける鴉の声。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-2">
+      <div class="chapter-header">
+        <span class="chapter-number">第2章</span>
+        <h2 class="chapter-title">影が動く</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第2章　影が動く</p>
+
+        <p>雨粒が薄暗い町の石畳に音を立て、それが夜更けを告げていた。千種は自分の手で握った黒い布地のマントを体に巻き付け、風切り声と共に道端へと滑り出す。月明かりがないこの時間帯には彼女の姿形が消え入りそうになるほど薄暗かった。</p>
+
+        <p>千種は静寂の中で口に出す名前も響かないように小さく呟いた。</p>
+        <p>息の吸い方を整えるため、一呼吸置きながら次の街路へと足を進めようとしたその瞬間。彼女の背後から鋭い気配が迫る。</p>
+
+        <p>「待て」</p>
+
+        <p>千種は振り返らずに黒布で体を包み込むようにして立ち止まった。</p>
+        <p>今度は音も無く、相手の姿形すら見えない中で静かな息遣いを感じ取った。彼女の脳裏では瞬時に状況が浮かび上がり、その場所から逃げるよりも先に対峙することで得られる情報の方が重要だと判断した。</p>
+
+        <p>「忍びであるならば素早さだけではない、戦闘を避ける術も心得ている筈だ」</p>
+        <p>相手は声の主の気配を探りつつ口を開いた。</p>
+        <p>千種は黙って答えることなく視覚と聴覚に頼るしかなかった。</p>
+
+        <p>「君が求める情報のために、我々も命懸けで働いている。それに対しての礼儀を忘れるな」</p>
+        <p>闇の中から聞こえてくるその声には力強さと共に冷徹さがあった。</p>
+        <p>千種は息を深く吸い込み、その言葉への反応を見せるかのように体全体が僅かな緊張感に包まれた。音も光もない中で彼女の存在だけが薄闇の中で揺れ動いていた。</p>
+
+        <p>「私は任務を遂行するためにここへ来ただけだ」</p>
+        <p>千種は静かだが毅然とした口調で答えた。</p>
+        <p>そして相手の気配を探りつつ、自身の身辺警備も怠らない。</p>
+        <p>一瞬間、お互いが攻撃するタイミングを見計らっていた。</p>
+
+        <p>「そう。それは当然のことだ」</p>
+        <p>隠れた声音から聞こえてくるその言葉は彼女の心を打つものだった。</p>
+        <p>千種は覚悟を持って前に進むことの大切さを感じ取った。</p>
+
+        <p>町の明かりとは異なる月光が薄暗い路地に僅かな影を作り出す。千種は何度も息を吸って吐き出し、その呼吸で自分自身との戦いから少しでも離れていく力を得ようとした。</p>
+        <p>彼女は足元を見やりながら歩幅を調節し、その都度新たな道を選んで進む。</p>
+
+        <p>「……大丈夫か？」</p>
+        <p>千種の心の中での問いかけに、自然と口に出した。</p>
+        <p>それまでの緊張が一瞬で緩み、深い静けさへ戻っていく。月明かりは彼女にとって不安定な影を長く伸ばすだけだった。</p>
+
+        <p>城への道中は幾度もこのような危険との遭遇があった。千種はその全てに対処し、情報を手に入れるべく忍びとしての務めを果たそうと闇夜に身を潜めていた。</p>
+        <p>彼女の心には不安よりも強い決意が宿っていた。</p>
+
+        <p>城に向かう道中、雨音とともに夜空を流れた雲間から薄明かりの月光が現れると、その瞬間に静寂の中でも一筋の希望を見出した。千種は自分の使命に更なる力強さを感じる。</p>
+        <p>彼女は新たな名を持つことへの誓い通りに城へと向かう道を選んだ。</p>
+
+        <p>石畳を踏む足音だけが夜空の中で響く中、雨粒も徐々に減少し始める。千種の視界には敵の大名の城門が見えてきた。</p>
+        <p>彼女は最後の一歩で深呼吸をしてから月光へと身を任せるように黒布を広げた。</p>
+
+        <p>「影と共に」</p>
+
+        <p>その瞬間、薄闇の中でも僅かに微笑んだ。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-3">
+      <div class="chapter-header">
+        <span class="chapter-number">第3章</span>
+        <h2 class="chapter-title">風の音</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第3章　風の音</p>
+
+        <p>月光が薄い靄に覆われ、森の枝葉から漏れ落ちる。冷たい夜露が地面を濡らし、千種の足元では砂埃が微妙な色合いへと変えていく。</p>
+
+        <p>息を潜めていると、遠くで風が木々を撫でていく音だけが聞こえる。「風見」という名前の通り、彼女はその小さな気配まで読み解き抜ける。</p>
+        <p>「ここなら大丈夫」</p>
+        <p>千種の囁き声。低い樹枝に登り、視界を取り戻す。</p>
+
+        <p>城壁からはもう少しで脱出できる。しかし背後から忍びの一組が迫る足音が聞こえる。「待機は無意味だ」と彼女は考えた。</p>
+        <p>「行くぞ」</p>
+
+        <p>千種の指先には矢筒があり、その中には短い小刀と一瞬で敵を止める薬物入りの毒針がある。息を吸うように素早さだけが武器となる。</p>
+
+        <p>夜風に冷やされる肌の上から、心地よい滑らかな動きが戦闘へと繋ぐ。</p>
+        <p>「来たか」</p>
+
+        <p>敵の影もまた、月明かりの中で黒い絵画のように描き出された。一瞬で手刀を突き出し、千種は息を止めて呼吸音さえ消す。</p>
+
+        <p>対する忍びたちの目は鋭く光るが、その視線は素早く動く彼女の動きに追いつかない。「逃げるより先回り」</p>
+        <p>千種は敵を振り切るように軽やかに地面から離れる。背後では刃渡りの長さで対戦する者たちの息遣いが聞こえる。</p>
+
+        <p>「これ以上邪魔をするなら」</p>
+        <p>冷たい声と共に、毒針の一撃。それは無駄なものではない。</p>
+        <p>暗闇を破る音響と同時に、一筋の血が月光にきらめく。</p>
+
+        <p>足元は滑りやすく、千種は何度も身体を捻じ曲げる。「あっちへ行け」</p>
+        <p>その声とともに毒針を放ち、追跡者の動きを阻害する。風切る音と共に彼女は木々の間を跳び越えていく。</p>
+        <p>「止まれ」</p>
+
+        <p>敵がまた近づいてきた。しかし、千種は彼らよりも一歩早く動くことを知っていた。「遅いわね」</p>
+        <p>その言葉とともに影へと溶け込み、身構える忍びたちの視界からは消えた。</p>
+
+        <p>月光も薄れかかり、闇の中に深まる頃には敵味方ともなく、ただ一人だけが城から脱出していた。彼女は次の目的地に向かって進み始めた。</p>
+        <p>その背中を夜風が優しく包むように撫でていく。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-4">
+      <div class="chapter-header">
+        <span class="chapter-number">第4章</span>
+        <h2 class="chapter-title">山の秘密</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第4章　山の秘密</p>
+
+        <p>雨粒が落ち葉の上に触れ、音色高く散る。空は薄暗い灰色で重々しい雲が押し寄せるように広がっている。森には湿った土と木の香りがあり、冷たさを運んでくる風に乗って遠くから山鳥の声も聞こえる。</p>
+
+        <p>千種は尾根に並ぶ竹藪の中で息を殺し静かに立ち尽くしていた。「ここだ」と確認すると、小刀を取り出し矢筒の蓋を開ける。雨粒が彼女の顔面や肩先で弾け散り、滴る水音と混じって聞こえるのは自分の心臓の鼓動だけ。</p>
+
+        <p>「誰もいないか？」静かな山間には、風の絶え間ないささやき声だけで返事はない。彼女は再び息を殺し、足元から見上げるように背後の斜面へと目線を向ける。「あるはずです」と彼女自身に言い聞かせる。</p>
+
+        <p>竹藪の中腹で一筋細い光が見え隠れするのを見つけたとき、千種は小刀を収めゆっくりと進んだ。そこには小さな祠があり、その周りには木々が囲むように並んでいる。「ここだ」と彼女は確信した。</p>
+
+        <p>「ようこそ」背後から静かな声がかすかに聞こえ、冷たい風とともに竹の葉がざわつく音と一緒に届いた。</p>
+        <p>千種はゆっくりと振り返り、「ありがとうございます」と答えずにただ視線を向ける。目の前に立つのは老練な忍びで彼の髪は剃られ、肌には数々の傷跡がある。「藤堂平蔵さんですね」</p>
+
+        <p>「あなたこそ風見千種殿でしょう」</p>
+        <p>彼女の背後から聞こえる声とは裏腹に、その姿勢や態度からは緊張が伝わる。</p>
+
+        <p>彼ら二人の間には重厚な空気があり、静寂は時間とともに濃くなる。「では」と平蔵が歩み寄り、「この森の中で話しましょう」</p>
+        <p>彼女は何も言わず、ただ頷いただけだった。雨粒は今度は木々の葉から地面へと落ちる音を奏でて二人を見守っている。</p>
+
+        <p>彼らの足元には草食動物たちの小さな跡が残っていた。「ここを選んだ理由？」千種が問いかける。</p>
+        <p>「あなたに聞きたいことは多いですね」平蔵の声からは彼女の問いに対する返答は含まれていない。視線だけで答えを伝えようとしているかのように、ただじっと彼女を見つめている。</p>
+
+        <p>二人とも手探りで山間を探るような調子ではあるが、決して焦ることなく進み続ける。「ここから先は何も言わずに」平蔵の指示通りに千種は頭上にある低い木々を避けて歩いた。雨粒と落ち葉との共演の中で二人の姿だけ静かで一貫している。</p>
+
+        <p>「あそこに何かあるはずです」と彼が指し示す。「見つけたなら、その先へ進みましょう」</p>
+        <p>言われるままに視線を向ける千種は、「ありましたね」ただ小さく呟きながら歩幅を変えずに前方を見据えた。平蔵の目にはこの若者の冷静さと決意が映っている。</p>
+
+        <p>二人は雨の中での対話を続け、次第に対話の内容も濃くなる。「忍びとしての道程を続けていくため」千種自身の答えと共に彼女は背後の山々に視線を向けた。</p>
+        <p>その光景を見ている平蔵から「あなたが誰なのか見抜いた」というような表情が浮かぶ。それが確認出来ると二人は再び歩き出す。</p>
+
+        <p>彼らの足跡と雨粒が重なり、森の中では時折聞こえる風音と共に息を潜め進んでいく。「千種殿」平蔵が呟くように彼女の名前を呼ばず、ただ静かな表情で背後を見据えていた。</p>
+        <p>「何？」その質問も返答を要求するものではなく、あたかも自問自答のような形だった。</p>
+
+        <p>二人の間には信頼と対話という絆が生まれていた。それは言葉だけでは表せない何かであり、それが彼らの歩みを支えていた。</p>
+        <p>竹藪の中から外へ出る手前で平蔵は足を止めた。「後はどうする？」彼女からの問いに対する答えではないように聞こえた。</p>
+
+        <p>二人共に視線を向けた先には、雨粒が滴り落ちている山々と木立の向こう側にある光る水面があった。それが彼らにとって次の道程への指針となる。</p>
+        <p>「ただ…」平蔵は最後まで言葉を選ぶ。「忍びとして、正しい選択をするためです」</p>
+
+        <p>彼女の返答を待たずして二人は静かに別れた。空には雨粒がまだ落ち続けているが、その中で彼らの足跡だけは消えていく。</p>
+        <p>「それでは」</p>
+        <p>千種は答えずにただ平蔵を見送った。「また」そう呟く声も届かないほどに。</p>
+
+        <p>そして彼女は一人になり、最後まで聞こえたのは遠くから聞こえる風と雨音。その中で静かに頭を下げた後、「これからの道程」と小さく口の中で呟いた。</p>
+        <p>彼らの対話や接触が終わりつつも、それはただ始まったばかりのように響いてきた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-5">
+      <div class="chapter-header">
+        <span class="chapter-number">第5章</span>
+        <h2 class="chapter-title">影の共闘</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第5章　影の共闘</p>
+
+        <p>月光が薄暗い山間部に柔らかく流れ、木々には露で白銀の霧がかっていた。遠方に聞こえるのは夜鳥の鳴き声と風切り音だけだ。千種は呼吸を整えながら深い森の中へ足を進める。</p>
+
+        <p>「君たちとはまだ顔合わせをしていない者もいる」</p>
+
+        <p>藤堂が密かに集まった仲間たちに向けて静かな口調で語りかける。</p>
+        <p>その隣では、数人の忍びが夜闇の中で影のように佇んでいる。彼らは皆同じように素早く動く足音を立てずに周囲を見回している。</p>
+
+        <p>「我々の目的は」</p>
+
+        <p>藤堂が言葉を続けた。</p>
+        <p>「この国の統一のために反逆者たちの動きを探り、彼らを討ち取ることだ」</p>
+        <p>千種は深呼吸をして心臓の鼓動を感じる。共闘に向けて新たな旅が始まる瞬間。</p>
+
+        <p>「敵対する勢力が隠している本拠地があるという情報を得た」</p>
+
+        <p>藤堂が口元に手を当てて話す。</p>
+        <p>「その場所を探し出すため、君たちと共に行動することになるだろう」</p>
+        <p>月明かりの下で、忍びたちそれぞれが微かに頷く。互いを見つめる目は信頼と覚悟に満ち溢れている。</p>
+
+        <p>木々の中から聞こえてくるのは静かな自然の息遣いだけだ。</p>
+        <p>藤堂の指示により各部隊別に対応策を話し合う忍びたち。千種も周りの人間と共に小さなチームを組むことに決める。</p>
+
+        <p>「君」</p>
+
+        <p>隣にいた一人が声をかける。</p>
+        <p>「僕は伊達隆太郎という」</p>
+        <p>その言葉に、千種は何度か頷くだけで返事をしない。相手の目を見て静かな了解を得るだけだった。二人とも互いのことをよく理解している。</p>
+
+        <p>月光が揺らめき、山間部に風切り音が走り去っていった。</p>
+        <p>「我々は敵を追い詰めるために行動する」</p>
+
+        <p>千種たち小さなチームも歩み始める。</p>
+        <p>伊達隆太郎と目線が合う。互いの信頼と決意が静かな光の中で響くように感じられる。</p>
+
+        <p>月明かりに揺らめいた木々の間から見える遠景は、深い闇の中に微かにある希望のように見えた。</p>
+        <p>千種たち新たな旅路が始まるその瞬間を刻む。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-6">
+      <div class="chapter-header">
+        <span class="chapter-number">第6章</span>
+        <h2 class="chapter-title">暗闇への道程</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第6章　暗闇への道程</p>
+
+        <p>冷徹な月の光が山間部に広がる薄氷のような静けさを作り出す。風音が木々を通じてかすかな調べとなる。彼らは夜更けの一瞬、視界を奪われるほどの静寂の中、忍び足で進む。</p>
+
+        <p>「ここで待機する」と藤堂の低声が闇に溶けるように響く。</p>
+        <p>千種は何も言うことなく深呼吸をして、鼻腔から冷たい空気を受け入れる。その肌寒さは心地よい緊張感を帯びていた。</p>
+
+        <p>静寂の中、遠くで鳴り止まない鈍い鼓動が聞こえ出す。それは彼らの命脈であり、同時に忍者の魂でもあった。</p>
+        <p>「行きます」と隆太郎が告げた時、その音は一気に激しさを増した。</p>
+
+        <p>千種は闇に紛れるようにして行動する彼女の動きを見守る。彼女には誰にも見せない表情があり、それが常に揺らぐ火の灯のように頼りなく見える一方で、決断力が光っていた。</p>
+        <p>「行くぞ」と隆太郎が一歩を踏み出し、千種もそれに続く。</p>
+
+        <p>彼らは細い山道を進む。足元に目を落とし、滑らないよう慎重な動きをする。石畳の隙間から覗く緑色の苔や湿った地面からの冷気を感じながら。</p>
+        <p>「近づいた」と隆太郎が低く告げると同時に、木々の向こう側で何か金属音が聞こえる。</p>
+
+        <p>彼らは息を殺し山道に身を潜める。薄闇の中でも光る鋭い視線で見張りを確認する。</p>
+        <p>「隙間があった」と隆太郎が囁くとすぐに行動を起こす。</p>
+        <p>千種もまた、その瞬間に動き出した。彼女は冷静な判断力を駆使し、一歩ずつ確実に前に進む。</p>
+
+        <p>彼らの手足は闇の中でも正確に機能する。視覚よりも五感全体で周囲を探りつつ、忍びとして身を隠す。</p>
+        <p>山道から見えるのはわずかな月明かりと、遠くには光る星々。</p>
+        <p>千種は隆太郎と共に秘密基地へと近づいた。</p>
+
+        <p>彼らが目的地に接近するにつれ、その存在感はますます顕著になる。しかし、それらの痕跡は一見するとただ自然であるように見え、注意深く観察しない限り目立たない。</p>
+        <p>「ここだ」と隆太郎が囁き、千種もそれを確認した。</p>
+
+        <p>彼らは息を潜めながら秘密基地へと向かう。そこには既に忍びたちの気配があり、空気が緊張感で満ちていた。</p>
+        <p>「突入するぞ」と藤堂の声が聞こえ、彼女らもそれに合わせて一斉に動いた。</p>
+
+        <p>闇の中に溶け込むようにして彼らは秘密基地へと侵入した。その瞬間から視界はさらに狭まった。手探りで進む道程には懐中電灯だけの微かな光が頼りとなる。</p>
+        <p>千種もまた、息を殺しながら慎重に足元を見つめながら前進する。</p>
+
+        <p>秘密基地の中には既に忍びたちによる準備が始まりつつある様子があった。彼らは静かで正確な動きをする。誰にも気づかれずに任務の始まりを待っていた。</p>
+        <p>「ここで」と隆太郎が囁き、千種もそれを確認し頷く。</p>
+
+        <p>彼女らは基地の中へと潜入する。その過程での緊張感や隠された秘密に満ちた空気を感じつつ、それでも彼らは冷静さを保つ。</p>
+        <p>一瞬の静寂後、隆太郎が「ここだ」と囁き、千種もそれに反応した。</p>
+
+        <p>彼女らは息を殺しながら突入点を探る。薄暗い中でその場所を見極め、準備をする。緊張と期待が交錯する。</p>
+        <p>そして一斉に動き出した瞬間、全てが始まったのであった。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-7">
+      <div class="chapter-header">
+        <span class="chapter-number">第7章</span>
+        <h2 class="chapter-title">真実への扉</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第7章　真実への扉</p>
+
+        <p>暗闇が辺り一面に広がる。月の光も届かない深淵のような空間で、風見千種と藤堂平蔵は息を潜める。地面から立ち上る冷たい湿気があたりを包み込み、夜露のように肌にまとわりつく。遠くの方で鳴き声が聞こえる。おそらくカエルの合唱だ。</p>
+
+        <p>隆太郎と共に部屋の中に忍び込んだ千種たち一行は、一瞬にして周囲を取り巻いた緊張感の中で息を止める。彼らの手元には僅かな光だけが灯る小さな火種があり、それが今まさに彼等の目を導いている。冷たい石の床に足音一つ立てずに進む。</p>
+
+        <p>秘密基地は深く地中へと通じているらしい。その奥で何らかの機械的な音が聞こえ始める。それはまるで、この地底牢獄の中で息をする者の鼓動のように心を捉えた。千種たちの背筋に冷たいものが走る。</p>
+
+        <p>突入点を見つけた一行は一斉に動き出す。静寂が薄れ、彼らの足音と呼吸だけが響く。その先には秘密組織の中心人物・宗矩が待っているという情報があった。彼女の存在を追跡する中で、千種たちにとって最も重要な瞬間を迎えようとしていた。</p>
+
+        <p>突然、前方から微かな光が漏れているのが視認される。それは一筋の希望のように彼らに告げるものだった。「開け」と隆太郎は静かに囁き、扉を開くための手配を始める。その時、千種には誰も見せたことのない隆太郎の表情が浮かび上がった。</p>
+
+        <p>「宗矩、ここだな」</p>
+        <p>小さな光の中で隆太郎は自分の呼吸さえ忘れてしまったようだった。「彼女に会う準備をしてきた」という言葉と共に、隆太郎と千種との間には新たな静けさが生まれる。一瞬の沈黙を経て、「進め」と藤堂平蔵から声が響き渡った。</p>
+
+        <p>扉を開けるその時、風見千種は背後に何かを感じた。「待って」彼女は言った。「まだ早い」</p>
+
+        <p>隆太郎と平蔵を見つめると、一瞬の間があった。そこには互いに感じ取る忠誠心があり、それは言葉で語られる必要がなかった。</p>
+
+        <p>「何だ？」</p>
+        <p>藤堂平蔵が静かだが鋭く問い返す。</p>
+        <p>千種はゆっくりと首を横に向ける。「何かここに潜んでいる」</p>
+
+        <p>彼女たちの背後から聞こえる足音。しかし千種たちは、その動きを見極めようとしない。「戻る」と言った隆太郎の言葉もまた静けさの中で響く。</p>
+
+        <p>「逃げるわけにはいかない」</p>
+        <p>風見千種はそう呟き、「突入を待つ」と告げて再び扉へと目を向けた。</p>
+        <p>その瞬間、彼女の背後から刃が飛来する。冷たい金属の感触が肌に触れた一瞬で、彼女は反転してそれを受け止めた。</p>
+
+        <p>「動き出せ！」</p>
+        <p>千種たち一行は同時に声を上げて行動開始した。「突入！」と隆太郎が号令をかけ、三人での奇襲が始まる。しかし、その先には宗矩の部下だけでなく、予想外の人物も待ち構えていた。</p>
+        <p>それは誰か。</p>
+
+        <p>暗闇の中で刃が交差する音だけが響く。千種は自分の手元で光る細い刃を見つめながら、「真実」と囁きかける。「何者だろう？」と隆太郎から声があがった時、彼女の口からはもう答えはない。</p>
+        <p>風見千種の視線は闇を穿って先へ進み続けた。その先には新たな扉があり、そしてそこへの道程はまだ続く。</p>
+
+        <p>宗矩との真正面での対決が始まる瞬間、千種と隆太郎は再び互いを見つめ合う。「行くぞ」と僅かな力で隆太郎が一歩踏み出す。</p>
+        <p>「ここから始める」風見千種の声。彼女の視線先にはもう新たな闇しか存在しない。</p>
+
+        <p>暗夜の中で刃が交錯する音だけを耳にしながら、彼らは再び息を潜めて前進した。「戦い」という名の道程が始まるその瞬間、一筋の光が遠くから近づいてくるのが感じられた。それは新たな希望か、それとも危険か。</p>
+        <p>闇の中で、風見千種たちはその先へと進み始める。</p>
+
+        <p>ここに至るまでの時間は長かったようにも思えた。しかし今まさに彼女たちの前に広がるのはさらに長い道程だった。「真実」という名の扉を突き破るために彼らは闇の中でも光を見つめ続け、そしてその先へと進み始める。</p>
+
+        <p>そこから見える景色は何か新しいものか？それはまだ誰にも知る由はない。しかし風見千種たちはただそれを探し求めて前進するのみ。</p>
+        <p>真実への扉を開くときが来たのか？</p>
+
+        <p>闇の中で光を見つけ出す一瞬、その先へと進む彼らの姿があった。</p>
+
+        <p>暗夜の中でもなお探し求め続ける者たちのために、新たな道程が始まる。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-8">
+      <div class="chapter-header">
+        <span class="chapter-number">第8章</span>
+        <h2 class="chapter-title">影の闇へ</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第8章　影の闇へ</p>
+
+        <p>月光が薄暗い森に落とす長いまばらな影。夜風が葉をかき鳴らし、枯れた草花からほのかな香りを放つ。遠くで小鳥たちの睡魔を追い払うような弱々しいさえずり。</p>
+
+        <p>千種は木立の中を進む藤堂平蔵と隆太郎を見守る。前方に人影が見えた。誰か？心臓の鼓動と共に胸中では問いが渦巻く。</p>
+        <p>「止まれ」</p>
+        <p>静寂に囁き、三人とも立ち去りざまの姿勢を取った。</p>
+
+        <p>男たちは次々と現れる。十数人の兵士たち。彼らは隆太郎達を見つめ、目配せをするように互いに視線で意思疎通している。</p>
+        <p>「誰だ？」</p>
+        <p>一人が低い声で問い掛ける。</p>
+        <p>「我々は忍びの者。ただ通過するのみ」千種が答える。</p>
+
+        <p>月光を受けて彼ら兵士たちの顔には影と闇が渦巻く。彼らの表情からは何を考えているのか読み取れない。</p>
+        <p>「通行証明を持ってるか？」</p>
+        <p>兵隊長は冷たく問う。</p>
+        <p>「それは無い」隆太郎が答えた。</p>
+
+        <p>一瞬、静寂が訪れる。風だけが吹き抜ける音を耳に感じる。突然、一人の兵士が前に出た。「いや、来るべきだ。この道を通る者は必ず忍びか偽りの者。我々はそれを試す」と彼は言った。</p>
+        <p>藤堂平蔵が尋ねると、</p>
+
+        <p>男は笑った、「あなた方のような者がここに来ることは滅多にない。貴方が本当に必要な情報を持っていなければ、それは誰も欲しがらない」言葉の端々から重圧と緊張が伝わる。</p>
+        <p>「必要な情報を教えていただければすむ話だ。我々はそのことを望んでいるだけです」と千種は答えた。</p>
+
+        <p>月光が彼らを照らしながら闇の中へ吸い込まれていくように消えていく。「情報か？それは面白い」兵隊長の言葉と共に、彼等の前に一冊の古びた本のようなものが出された。</p>
+        <p>「これが我々が必要とする物証だ。この中には貴方が求めている情報を全て含まれてる筈だが…それを開ける鍵は君達の中にいる者が持っているという」</p>
+
+        <p>風が吹き抜けていく度に、彼らとの間にある緊張感もまた増幅していくように感じられる。「それは何？」隆太郎の問い掛けと共に再び静寂が始まる。</p>
+
+        <p>月光を浴びた木々から落ちる葉はその周囲を柔らかな音で包み込む。千種は兵隊長を見つめ、彼らが持つものを疑問に思いつつも、「それを開ける方法とは？」と尋ね返した。</p>
+        <p>「それは貴方が試す必要があるだろう」</p>
+        <p>答えと共に彼等の表情から冷たくなった月光のみを読み取る。</p>
+
+        <p>闇が深まり行く中で風見千種は心臓の鼓動とともに、次の一手を考えていた。その先にある真実を見極めるためにもまた、彼らとの対話を続けなければならなかった。</p>
+        <p>「我々には選択肢がない」彼女は決然と告げた。</p>
+
+        <p>月光が更に薄暗くなりつつある闇を描くように広がる夜空の下で、兵士たちとはじまった新たな関係。それは千種たちにとって未曽有の挑戦でもあった。</p>
+        <p>彼らとの間にある影は深まりつつあり、その先には何があるのか？</p>
+        <p>月光と風音だけが彼女達を包み込みながら、次の一歩へ向けた道程が始まるのであった。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-9">
+      <div class="chapter-header">
+        <span class="chapter-number">第9章</span>
+        <h2 class="chapter-title">光と影の戦い</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第9章　光と影の戦い</p>
+
+        <p>夜空に浮かぶ満月が、闇夜を淡々とした白銀色で染め上げる。風には冬枯れした木々から落ち葉があおられ、音もなく舞う。その中に刃物のような寒さが潜んでいた。</p>
+        <p>千種は静かな息遣いの中で思考を巡らす。周囲の地面に立てられた杭の間では忍びたちが待機し、それぞれ固唾を吞んでいる。</p>
+
+        <p>「彼らが来るまでまだ時間があるね」</p>
+
+        <p>藤堂平蔵は言った。「しかし我々には準備が必要だ」</p>
+        <p>千種は頷き、周りを見回す。静寂の中で耳を澄ます。</p>
+        <p>突然のざわめきから気配を感じた時、千種と藤堂は同時に動き出す。</p>
+
+        <p>「ここなら見つけやすい」</p>
+
+        <p>忍びたちが杭に巻いた紐を解く音が夜風に乗って聞こえる。彼らは皆一様に表情を変えず、ただ黙々として作業を続ける。</p>
+        <p>満月の下で微かに光る文字。「地図」その言葉だけでも既に戦闘が始まっており、それが決定的な瞬間だと分かった。</p>
+
+        <p>「武器は用意できてる？」</p>
+
+        <p>千種が問うと、藤堂は僅かな頷きと共に答える。</p>
+        <p>「君も準備は万全だろ。」</p>
+
+        <p>二人の視線が交差し、互いに深く見つめ合う。その一秒で全てを伝えあった。</p>
+
+        <p>雪が軽やかに舞い降り始める。忍びたちの息づかいと静けさの中で、戦闘への序章が始まった。</p>
+        <p>冷たい風に頬を撫でられながら千種は刀を取り出す。「準備はいいのか？」</p>
+
+        <p>「いつでもだ」</p>
+        <p>二人きりになる度合いが高まる中、緊迫感と共に新たな決意の息遣いが聞こえる。</p>
+
+        <p>月光と雪舞の夜。忍びたちの刃が静寂を裂く。</p>
+        <p>戦闘が始まった瞬間から時間は停止したかのように思えた。</p>
+        <p>しかし、その一刹那你も我も動き出す。</p>
+
+        <p>「いくぞ」</p>
+
+        <p>千種の声と共に音が弾けるように広がった。「行く！」</p>
+
+        <p>藤堂と他の忍びたちとの息遣いがシンクロする中で彼らは走り出る。影を操りながら戦場へ向かう。</p>
+        <p>月光に照らされた刀身が、闇夜の雪原上で眩しいほど輝く。</p>
+
+        <p>藤堂の声が響き渡り、忍びたちの連携が始まった。「行動だ！」</p>
+
+        <p>準備を整える彼らは互いの呼吸を感じながら、一つになった心で戦場へ進む。</p>
+        <p>その背後では満月が微かな光を放ち続けている。</p>
+
+        <p>雪原には無数の影が蠢き始め、闇と光が戯れるように混ざり合う。忍びたちの動きは機敏でありながら静けさを保つ。「全員注意」</p>
+
+        <p>千種もまた、一瞬立ち止まり深呼吸をする。この時だけ心の中は完全に静寂である。</p>
+
+        <p>その言葉と共に雪原が揺れた。</p>
+
+        <p>月光と雪の間に浮かぶ影たちの動きを見れば、それはまるで闘技場における最後の大決戦のように思えた。「全員、目を離さない！」</p>
+
+        <p>千種は刀を持ちながら周囲に視線を巡らせた。その瞳には誰もが見過ごせぬ鋭い光があった。</p>
+        <p>「突撃だ！」</p>
+
+        <p>忍びたちの動きと息遣いの中で新たな戦闘が始まった。</p>
+
+        <p>月光、雪舞、そして闇夜に溶け込む影。それは静寂の中での最後の大決戦という名の物語を紡いでいくのであった。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-10">
+      <div class="chapter-header">
+        <span class="chapter-number">第10章</span>
+        <h2 class="chapter-title">闇の終焉</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>第10章　闇の終焉</p>
+
+        <p>雪が夜空に舞い落ちる。月光が白銀の粉粒と交わり、無数の星屑が地面を這うように広がっている。冷気は静寂を深め、耳元で細かな音色を奏でる。</p>
+
+        <p>千種は息苦しさを感じながらも、凍てつく空気に頬を撫でられる。鼓動が激しくなり、喉の奥に渇きと闘いつつ戦場を見渡す。「藤堂様、敵軍から動きがあります」と風切り音と共に声が聞こえる。</p>
+
+        <p>「突撃だ！」と彼は叫び返し、兵たちを率いて進む。雪の中、刀身が光る。それは暗夜に青白く揺らめき、微かな炎となって視界いっぱいの闇を照らす。「藤堂様、こちらも動きます」と千種から息絶える声が届いた。</p>
+
+        <p>敵は後退し、彼らの方へ向かって来る兵たち。しかし彼等は前進を止めない。「攻撃だ！」と声が響く中で雪が舞い上がり、砲弾の光と共に夜空に飛沫する。千種は息を呑みながらも冷静さを保ち、「こちらも」の一言とともに反撃。</p>
+
+        <p>冷たさを超えて痛みとなり始めた頬。彼女はそれでも、戦闘が最期を迎えつつあることを悟る。「藤堂様」と小さく声を漏らすと「千種殿、今度こそ最後だな」と返ってくる。雪の粒が二人の顔に触れる。</p>
+
+        <p>敵軍から再び動きがあり、「ここで決着をつけよう」と叫ばれると同時に光弾が乱舞する。「突進！」彼女は口笛を吹きながら近接戦闘へと身を躍らせ、刀を持ち上げる。寒さも痛みも全て忘れて。</p>
+
+        <p>雪の静けさが崩れる音と共に、千種たちの刃が敵軍の中を切り裂く。「お前らに勝てると思わなかった」と一人の兵は叫ぶが、「最後まで諦めず戦うそれが忍びだ」と藤堂平蔵が返す。彼等の声が闘いの中で響き、静寂とともに雪の舞踏会を形成する。</p>
+
+        <p>千種と藤堂は息絶える敵軍の間で立ち去りながら、「任務終了」の一言と共に歩み進む。「この戦いで統一への道筋ができました」と彼女が言う。しかし答えは返らず、ただ静寂だけが広がる。</p>
+
+        <p>月光と雪が絡み合い、視界を白銀に塗りつぶす中で、「千種殿、お疲れ様だ」の声と共に手のひらが胸元へ向けられる。「藤堂様」と彼女は微笑んで見返し、二人は静かに立ち去る。</p>
+
+        <p>闇の中から雪が舞い上がり続ける。光と影の中で、千種たちの足音だけ聞こえる。</p>
+        <p>冷たさを通り越した痛みもまた心地よいように感じられる。「藤堂様」と彼女は囁くような声で言うと、「千種殿」の一言だけで会話は途切れる。</p>
+
+        <p>風が雪の粒を持ち上げ、舞い散る。空気中から静寂が聞こえてくる。</p>
+        <p>光と影の中で、二人だけが立ち去る足音を残し続ける。「闇に」と彼女は呟き、「終わり」</p>
+        <p>と藤堂平蔵は返さない。</p>
+
+        <p>月明かりの中、雪の粒が地面に落ちて静まりかえる。千種たちは闘いから戻り、夜空を見上げる。</p>
+        <p>その時、視界の中に何か光るものがあった。「もう一度」と彼女は呟き、「始める」の一言だけを残して立ち去る。</p>
+
+        <p>終わり。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>忍びの影: 戦国時代の闇</p>
+    <p>Generated locally with Ollama + Stable Diffusion</p>
+  </footer>
+
+
+  <button class="tts-fab" id="ttsFab" onclick="ttsToggle()" title="Read aloud">
+    <span id="ttsFabIcon">&#x1f50a;</span>
+  </button>
+  <div class="tts-bar" id="ttsBar">
+    <button onclick="ttsPause()" id="ttsPauseBtn">&#x23f8;</button>
+    <button onclick="ttsStop()">&#x23f9;</button>
+    <button onclick="ttsPrev()">&#x23ee;</button>
+    <button onclick="ttsNext()">&#x23ed;</button>
+    <span class="tts-info" id="ttsInfo">Ready</span>
+    <span class="tts-speed">
+      <input type="range" id="ttsSpeed" min="0.5" max="2.0" step="0.1"
+             value="1.0" onchange="ttsSetSpeed(this.value)" />
+      <span id="ttsSpeedVal">1.0x</span>
+    </span>
+  </div>
+
+  <button class="mode-toggle" onclick="toggleMode()">🌗 表示切替</button>
+
+  <script>
+    // Reading mode
+    function toggleMode() {
+      document.body.classList.toggle('light');
+      localStorage.setItem('mode', document.body.classList.contains('light') ? 'light' : 'dark');
+    }
+    if (localStorage.getItem('mode') === 'light') document.body.classList.add('light');
+
+    // Scroll progress
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('progress').style.width = pct + '%';
+    });
+
+    // === TTS (Web Speech API) ===
+    const synth = window.speechSynthesis;
+    let ttsChs = [], ttsI = 0, ttsRate = 1.0, ttsOn = false, ttsPd = false;
+
+    document.querySelectorAll('.chapter').forEach((sec, i) => {
+      const b = sec.querySelector('.chapter-body');
+      const t = sec.querySelector('.chapter-title');
+      if (b) ttsChs.push({
+        title: t ? t.textContent : ('Ch.' + (i+1)),
+        text: b.textContent.trim(), el: sec
+      });
+    });
+
+    function ttsToggle() {
+      if (!synth) { alert('Speech not supported'); return; }
+      if (ttsOn) { ttsStop(); return; }
+      const sy = window.scrollY + window.innerHeight / 3;
+      let cl = 0;
+      ttsChs.forEach((c, i) => { if (c.el.offsetTop <= sy) cl = i; });
+      ttsI = cl; ttsOn = true; ttsPd = false;
+      document.getElementById('ttsFab').classList.add('speaking');
+      document.getElementById('ttsFabIcon').innerHTML = '&#x23f9;';
+      document.getElementById('ttsBar').classList.add('active');
+      _ttsRead();
+    }
+
+    function _ttsRead() {
+      if (ttsI >= ttsChs.length) { ttsStop(); return; }
+      synth.cancel();
+      const ch = ttsChs[ttsI];
+      document.getElementById('ttsInfo').textContent = ch.title;
+      ch.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Split by Japanese sentence endings for reliable playback
+      const sents = ch.text.match(/[^。！？
+]+[。！？]?/g) || [ch.text];
+      let si = 0;
+
+      function next() {
+        if (!ttsOn) return;
+        if (si >= sents.length) {
+          ttsI++;
+          if (ttsI < ttsChs.length) setTimeout(_ttsRead, 800);
+          else ttsStop();
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(sents[si].trim());
+        u.lang = 'ja-JP'; u.rate = ttsRate;
+        const vs = synth.getVoices();
+        const jv = vs.find(v => v.lang && v.lang.startsWith('ja'));
+        if (jv) u.voice = jv;
+        u.onend = () => { si++; next(); };
+        u.onerror = () => { si++; next(); };
+        synth.speak(u);
+      }
+      next();
+    }
+
+    function ttsPause() {
+      if (!ttsOn) return;
+      if (ttsPd) {
+        synth.resume(); ttsPd = false;
+        document.getElementById('ttsPauseBtn').innerHTML = '&#x23f8;';
+      } else {
+        synth.pause(); ttsPd = true;
+        document.getElementById('ttsPauseBtn').innerHTML = '&#x25b6;';
+      }
+    }
+
+    function ttsStop() {
+      synth.cancel(); ttsOn = false; ttsPd = false;
+      document.getElementById('ttsFab').classList.remove('speaking');
+      document.getElementById('ttsFabIcon').innerHTML = '&#x1f50a;';
+      document.getElementById('ttsBar').classList.remove('active');
+      document.getElementById('ttsInfo').textContent = 'Ready';
+      document.getElementById('ttsPauseBtn').innerHTML = '&#x23f8;';
+    }
+
+    function ttsNext() { if (ttsOn && ttsI < ttsChs.length - 1) { ttsI++; _ttsRead(); } }
+    function ttsPrev() { if (ttsOn && ttsI > 0) { ttsI--; _ttsRead(); } }
+    function ttsSetSpeed(v) {
+      ttsRate = parseFloat(v);
+      document.getElementById('ttsSpeedVal').textContent = v + 'x';
+    }
+    if (synth) synth.onvoiceschanged = () => synth.getVoices();
+
+    /* ─── Carousel ─── */
+    (function() {
+      const track = document.getElementById('carouselTrack');
+      if (!track) return;
+      const dots = track.parentElement.querySelectorAll('.carousel-dot');
+      const slides = track.querySelectorAll('.carousel-slide');
+      if (slides.length < 1) return;
+      function updateDots() {
+        const sw = slides[0].offsetWidth + 14;
+        const idx = Math.round(track.scrollLeft / sw);
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+      track.addEventListener('scroll', updateDots, { passive: true });
+      dots.forEach(d => d.addEventListener('click', () => {
+        const sw = slides[0].offsetWidth + 14;
+        track.scrollTo({ left: parseInt(d.dataset.idx) * sw, behavior: 'smooth' });
+      }));
+      let paused = false, timer = setInterval(() => {
+        if (paused) return;
+        const sw = slides[0].offsetWidth + 14;
+        const mx = track.scrollWidth - track.clientWidth;
+        const nx = track.scrollLeft + sw;
+        track.scrollTo({ left: nx > mx ? 0 : nx, behavior: 'smooth' });
+      }, 4000);
+      track.addEventListener('touchstart', () => { paused = true; clearInterval(timer); }, { passive: true });
+      track.addEventListener('touchend', () => {
+        paused = false;
+        timer = setInterval(() => {
+          if (paused) return;
+          const sw = slides[0].offsetWidth + 14;
+          const mx = track.scrollWidth - track.clientWidth;
+          const nx = track.scrollLeft + sw;
+          track.scrollTo({ left: nx > mx ? 0 : nx, behavior: 'smooth' });
+        }, 4000);
+      }, { passive: true });
+    })();
+
+  </script>
+</body>
+</html>
